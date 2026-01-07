@@ -1,0 +1,152 @@
+<app-card>
+  <div class="min-h-screen  py-24 px-6">
+
+    <div class="max-w-7xl mx-auto space-y-24">
+
+      <!-- EN-TÊTE -->
+      <div class="flex justify-between items-center border-b border-gray-800 pb-6">
+        <h1 class="text-4xl font-bold uppercase tracking-widest">
+          Administration
+        </h1>
+
+        <button
+          (click)="deconnexion()"
+          class="border border-gray-800 px-6 py-2 uppercase tracking-wider hover:bg-gray-100 transition"
+        >
+          Déconnexion
+        </button>
+      </div>
+
+      <!-- ================== COMPÉTENCES ================== -->
+      <section class="space-y-14">
+
+        <div class="flex justify-between items-center">
+          <h2 class="text-3xl font-bold uppercase tracking-wider">
+            Compétences
+          </h2>
+
+          <a
+            routerLink="/competences/add"
+            class="border border-gray-800 px-6 py-2 uppercase tracking-wider hover:bg-gray-100 transition"
+          >
+            Ajouter
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
+
+          @for (c of competences; track c.id) {
+            <app-card>
+
+              <div class="space-y-8">
+
+                <div class="flex items-center gap-6">
+
+                  <div>
+                    <h3 class="text-xl font-bold uppercase tracking-wide">
+                      {{ c.libelle }}
+                    </h3>
+                    <p class="italic text-sm">
+                      {{ c.niveau }}
+                    </p>
+                  </div>
+                </div>
+
+                <p class="leading-relaxed">
+                  {{ c.description }}
+                </p>
+
+                <div class="flex gap-4 pt-6 border-t border-gray-800">
+                  <a
+                    routerLink="/competences/edit/{{ c.id }}"
+                    class="flex-1 text-center border border-gray-800 py-2 uppercase tracking-wider hover:bg-gray-100"
+                  >
+                    Modifier
+                  </a>
+
+                  <button
+                    (click)="supprimerCompetence(c.id)"
+                    class="flex-1 border border-gray-800 py-2 uppercase tracking-wider hover:bg-gray-100"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+
+              </div>
+
+            </app-card>
+          }
+
+        </div>
+      </section>
+
+      <!-- ================== PROJETS ================== -->
+      <section class="space-y-14">
+
+        <div class="flex justify-between items-center">
+          <h2 class="text-3xl font-bold uppercase tracking-wider">
+            Projets
+          </h2>
+
+          <a
+            routerLink="/projets/add"
+            class="border border-gray-800 px-6 py-2 uppercase tracking-wider hover:bg-gray-100 transition"
+          >
+            Ajouter
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+
+          @for (p of projets; track p.id) {
+            <app-card>
+
+              <div class="space-y-8">
+
+                <img
+                  [src]="p.image"
+                  [alt]="p.titre"
+                  class="w-full h-56 object-contain border border-gray-800"
+                />
+
+                <div>
+                  <h3 class="text-xl font-bold uppercase tracking-wide mb-2">
+                    {{ p.titre }}
+                  </h3>
+
+                  <p class="leading-relaxed mb-3">
+                    {{ p.description }}
+                  </p>
+
+                  <p class="italic text-sm">
+                    Technologies : {{ p.technologies.join(', ') }}
+                  </p>
+                </div>
+
+                <div class="flex gap-4 pt-6 border-t border-gray-800">
+                  <a
+                    routerLink="/projets/edit/{{ p.id }}"
+                    class="flex-1 text-center border border-gray-800 py-2 uppercase tracking-wider hover:bg-gray-100"
+                  >
+                    Modifier
+                  </a>
+
+                  <button
+                    (click)="supprimerProjet(p.id)"
+                    class="flex-1 border border-gray-800 py-2 uppercase tracking-wider hover:bg-gray-100"
+                  >
+                    Supprimer
+                  </button>
+                </div>
+
+              </div>
+
+            </app-card>
+          }
+
+        </div>
+      </section>
+
+    </div>
+  </div>
+</app-card>

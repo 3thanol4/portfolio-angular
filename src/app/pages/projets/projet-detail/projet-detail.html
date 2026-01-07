@@ -1,0 +1,35 @@
+<a routerLink="/projets" class="text-sm underline mb-6 inline-block">
+  ← Retour aux projets
+</a>
+
+
+<section *ngIf="projet" class="p-8">
+    <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 my-24">
+        <app-card>
+            <h1 class="text-3xl font-bold uppercase tracking-widest mb-6">
+            {{ projet.titre }}
+            </h1>
+
+            <img
+                [src]="projet.image"
+                alt="Illustration du projet"
+                class="border border-gray-800 w-full"
+            />  
+            <br>
+            <p class="text-gray-800 mb-4">
+                {{ projet.description }}
+            </p>
+
+            <p class="italic">
+                Technologie utilisées : {{ projet.technologies.join(', ') }}
+            </p>
+        </app-card>
+    </div>
+</section>
+<section *ngIf="!projet" class="text-red-600 font-bold">
+    <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 my-24">
+        <app-card>
+            Projet non trouvé.
+        </app-card>
+    </div>
+</section>

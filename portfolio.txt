@@ -1,0 +1,4 @@
+localStorage.removeItem('portfolio_projets')
+
+
+localStorage.getItem('portfolio_projets')

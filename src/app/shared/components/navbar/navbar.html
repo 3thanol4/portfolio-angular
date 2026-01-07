@@ -1,0 +1,34 @@
+<nav class="border-b border-gray-800 bg-white py-6">
+  <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+
+    <!-- Logo toujours visible -->
+    <a routerLink="/login" class="text-xl font-bold uppercase tracking-widest">
+      Portfolio
+    </a>
+
+    <!-- Liens : masqués UNIQUEMENT sur /login -->
+    @if (!isLoginPage()) {
+
+      <div class="flex gap-10 uppercase tracking-wider text-sm">
+
+        <a routerLink="/home" class="hover:underline">
+          Accueil
+        </a>
+
+        <a routerLink="/competences" class="hover:underline">
+          Compétences
+        </a>
+
+        <a routerLink="/projets" class="hover:underline">
+          Projets
+        </a>  
+
+        @if (userService.getRole() === 'admin') {
+          <a routerLink="/admin" class="hover:underline">
+            Administration
+          </a>
+        }
+      </div>
+    }
+  </div>
+</nav>

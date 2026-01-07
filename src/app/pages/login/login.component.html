@@ -1,0 +1,70 @@
+<div class="min-h-screen flex items-center justify-center px-6">
+
+  <div class="w-full max-w-sm">
+
+    <app-card>
+
+      <!-- Contexte -->
+      <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 mb-8">
+        Accès
+      </div>
+
+      <!-- Titre -->
+      <h1 class="text-2xl font-bold uppercase tracking-widest text-center mb-10">
+        Portfolio
+      </h1>
+
+      <div class="space-y-6">
+
+        <!-- Choix du profil -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-2">
+            Profil
+          </label>
+
+          <select
+            [(ngModel)]="role"
+            (change)="password=''; errorMessage=''"
+            class="w-full border border-gray-800 px-3 py-2 focus:outline-none"
+          >
+            <option value="simple">Visiteur</option>
+            <option value="admin">Administrateur</option>
+          </select>
+        </div>
+
+        <!-- Mot de passe admin -->
+        @if (role === 'admin') {
+          <div>
+            <label class="block text-sm uppercase tracking-wider mb-2">
+              Mot de passe
+            </label>
+
+            <input
+              [(ngModel)]="password"
+              type="password"
+              class="w-full border border-gray-800 px-3 py-2 bg-white focus:outline-none"
+            />
+          </div>
+        }
+
+        <!-- Message d’erreur -->
+        @if (errorMessage) {
+          <div class="border border-gray-800 p-2 text-center text-sm">
+            {{ errorMessage }}
+          </div>
+        }
+
+        <!-- Bouton -->
+        <button
+          (click)="connect()"
+          class="w-full border border-gray-800 py-2 uppercase tracking-wider hover:bg-gray-100 transition"
+        >
+          Entrer
+        </button>
+
+      </div>
+
+    </app-card>
+
+  </div>
+</div>

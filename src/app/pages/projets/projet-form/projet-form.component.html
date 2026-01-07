@@ -1,0 +1,135 @@
+<div class="min-h-screen bg-white py-24 px-6">
+
+  <div class="max-w-4xl mx-auto">
+
+    <app-card>
+
+      <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 mb-10">
+        Administration
+      </div>
+
+      <h1 class="text-3xl font-bold uppercase tracking-widest text-center mb-14">
+        {{ isEdit ? 'Modifier le projet' : 'Ajouter un projet' }}
+      </h1>
+
+      <form (ngSubmit)="save()" class="space-y-14">
+
+        <!-- Titre -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Titre du projet
+          </label>
+
+          <input
+            [(ngModel)]="projet.titre"
+            name="titre"
+            required
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          />
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Description
+          </label>
+
+          <textarea
+            [(ngModel)]="projet.description"
+            name="description"
+            rows="6"
+            required
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Technologies -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-4">
+            Technologies utilisées
+          </label>
+
+          <div class="flex gap-4 mb-6">
+            <input
+              [(ngModel)]="techInput"
+              name="techInput"
+              placeholder="Angular, Tailwind, Java"
+              class="flex-1 border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+              (keyup.enter)="addTechnology()"
+            />
+
+            <button
+              type="button"
+              (click)="addTechnology()"
+              class="border border-gray-800 px-6 uppercase tracking-wider hover:bg-gray-100 transition"
+            >
+              Ajouter
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            @for (tech of projet.technologies; track tech; let i = $index) {
+              <span class="border border-gray-800 px-3 py-1 text-sm uppercase tracking-wide">
+                {{ tech }}
+                <button type="button" (click)="removeTechnology(i)" class="ml-2">
+                  ×
+                </button>
+              </span>
+            }
+          </div>
+        </div>
+
+        <!-- Image -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Image
+          </label>
+
+          <input
+            [(ngModel)]="projet.image"
+            name="image"
+            placeholder="/portfolio.png"
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          />
+        </div>
+
+        <!-- Lien -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Lien du projet
+          </label>
+
+          <input
+            [(ngModel)]="projet.lien"
+            name="lien"
+            placeholder="https://github.com/..."
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          />
+        </div>
+
+        <!-- Boutons -->
+        <div class="flex gap-8 pt-12 border-t border-gray-800">
+
+          <button
+            type="submit"
+            class="flex-1 border border-gray-800 py-3 uppercase tracking-wider hover:bg-gray-100 transition"
+          >
+            {{ isEdit ? 'Mettre à jour' : 'Ajouter le projet' }}
+          </button>
+
+          <button
+            type="button"
+            (click)="cancel()"
+            class="flex-1 border border-gray-800 py-3 uppercase tracking-wider hover:bg-gray-100 transition"
+          >
+            Annuler
+          </button>
+
+        </div>
+
+      </form>
+
+    </app-card>
+
+  </div>
+</div>

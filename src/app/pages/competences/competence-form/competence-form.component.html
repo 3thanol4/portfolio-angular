@@ -1,0 +1,90 @@
+<div class="min-h-screen bg-white py-24 px-6">
+
+  <div class="max-w-3xl mx-auto">
+
+    <app-card>
+
+      <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 mb-10">
+        Administration
+      </div>
+
+      <h1 class="text-3xl font-bold uppercase tracking-widest text-center mb-14">
+        {{ isEdit ? 'Modifier la compétence' : 'Ajouter une compétence' }}
+      </h1>
+
+      <form (ngSubmit)="save()" class="space-y-12">
+
+        <!-- Libellé -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Libellé
+          </label>
+
+          <input
+            [(ngModel)]="competence.libelle"
+            name="libelle"
+            required
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          />
+        </div>
+
+        <!-- Niveau -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Niveau
+          </label>
+
+          <select
+            [(ngModel)]="competence.niveau"
+            name="niveau"
+            required
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          >
+            <option value="">Sélectionner</option>
+            <option>Débutant</option>
+            <option>Intermédiaire</option>
+            <option>Avancé</option>
+            <option>Expert</option>
+          </select>
+        </div>
+
+        <!-- Description -->
+        <div>
+          <label class="block text-sm uppercase tracking-wider mb-3">
+            Description
+          </label>
+
+          <textarea
+            [(ngModel)]="competence.description"
+            name="description"
+            rows="5"
+            class="w-full border border-gray-800 px-4 py-3 bg-white focus:outline-none"
+          ></textarea>
+        </div>
+
+        <!-- Boutons -->
+        <div class="flex gap-8 pt-10 border-t border-gray-800">
+
+          <button
+            type="submit"
+            class="flex-1 border border-gray-800 py-3 uppercase tracking-wider hover:bg-gray-100 transition"
+          >
+            {{ isEdit ? 'Mettre à jour' : 'Ajouter' }}
+          </button>
+
+          <button
+            type="button"
+            (click)="cancel()"
+            class="flex-1 border border-gray-800 py-3 uppercase tracking-wider hover:bg-gray-100 transition"
+          >
+            Annuler
+          </button>
+
+        </div>
+
+      </form>
+
+    </app-card>
+
+  </div>
+</div>

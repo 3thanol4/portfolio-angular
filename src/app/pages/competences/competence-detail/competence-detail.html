@@ -1,0 +1,28 @@
+<a routerLink="/competences" class="text-sm underline mb-6 inline-block">
+  ← Retour aux compétences
+</a>
+
+<section *ngIf="competence" class="p-8">
+    <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 my-24">
+        <app-card>
+            <h1 class="text-3xl font-bold uppercase tracking-widest mb-6">
+                {{ competence.libelle }}
+            </h1>
+
+            <p class="text-gray-800 mb-4">
+                {{ competence.description }}
+            </p>
+
+            <p class="italic">
+                Niveau de maîtrise : {{ competence.niveau }}
+            </p>
+        </app-card>
+    </div>
+</section>
+<section *ngIf="!competence" class="text-red-600 font-bold">
+    <div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 my-24">
+        <app-card>
+            Compétence non trouvée.
+        </app-card>
+    </div>
+</section>

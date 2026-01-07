@@ -1,0 +1,40 @@
+src/
+│
+├── app/
+│   ├── core/
+│   │   ├── services/
+│   │   │   ├── auth.service.ts
+│   │   │   ├── competence.service.ts
+│   │   │   └── projet.service.ts
+│   │   ├── guards/
+│   │   │   └── admin.guard.ts
+│   │   └── models/
+│   │       ├── competence.model.ts
+│   │       ├── projet.model.ts
+│   │       └── user.model.ts
+│   │
+│   ├── shared/
+│   │   ├── components/
+│   │   │   ├── navbar/
+│   │   │   ├── footer/
+│   │   │   └── card/
+│   │   └── pipes/
+│   │
+│   ├── pages/
+│   │   ├── home/
+│   │   ├── login/
+│   │   ├── competences/
+│   │   │   ├── competence-list/
+│   │   │   ├── competence-detail/
+│   │   │   └── competence-form/
+│   │   ├── projets/
+│   │   │   ├── projet-list/
+│   │   │   ├── projet-detail/
+│   │   │   └── projet-form/
+│   │   └── admin/
+│   │
+│   ├── app-routing.module.ts
+│   └── app.component.*
+│
+├── assets/
+└── styles.css

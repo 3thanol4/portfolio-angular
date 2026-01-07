@@ -1,0 +1,19 @@
+<div class="text-center text-xs uppercase tracking-[0.4em] text-gray-500 my-24">
+    <h1 class="text-black text-3xl font-bold mb-10 border-b border-gray-800 pb-2">
+      Compétences
+    </h1>
+
+    <div class="space-y-6">
+      <a
+        *ngFor="let c of competences"
+        [routerLink]="['/competences', c.id]"
+        class="block"
+      >
+        <app-card>
+          <h2 class="text-xl font-semibold uppercase tracking-wide">
+            {{ c.libelle }}
+          </h2>
+        </app-card>
+      </a>
+    </div>
+</div>
